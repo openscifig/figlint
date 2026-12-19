@@ -1,6 +1,9 @@
 {
-  "name": "figlint",
+  "name": "@openscifig/figlint",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Zero-dependency CLI and library to check scientific graphical abstracts and TOC graphics against verified publisher guidelines, plus copy-ready MCP config for SciDraw AI.",
   "type": "module",
   "license": "MIT",

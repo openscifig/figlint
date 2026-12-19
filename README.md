@@ -1,6 +1,6 @@
 # figlint
 
-Zero-dependency Python and Node.js (`npx figlint`) CLIs and libraries for checking scientific graphical abstracts and table-of-contents (TOC) graphics against **verified** publisher guidelines before submission.
+Zero-dependency Python (`figlint`) and Node.js (`npx @openscifig/figlint`) CLIs and libraries for checking scientific graphical abstracts and table-of-contents (TOC) graphics against **verified** publisher guidelines before submission.
 
 Maintained by **OpenSciFig** (backed by [SciDraw AI](https://scidrawai.com)).
 
@@ -22,9 +22,9 @@ Five additional publishers (`cell`, `wiley`, `springer-nature`, `taylor-francis`
 
 ```bash
 # Run without installing
-npx figlint specs
-npx figlint check figure.png --journal elsevier
-npx figlint mcp-config cursor
+npx @openscifig/figlint specs
+npx @openscifig/figlint check figure.png --journal elsevier
+npx @openscifig/figlint mcp-config cursor
 ```
 
 ### Python

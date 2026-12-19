@@ -1,6 +1,6 @@
-# figlint
+# @openscifig/figlint
 
-Zero-dependency Node.js CLI (`npx figlint`) and ESM library for checking scientific graphical abstracts and table-of-contents (TOC) graphics against **verified** publisher guidelines before submission — plus instant copy-ready MCP config for the free [SciDraw AI MCP server](https://scidrawai.com/mcp).
+Zero-dependency Node.js CLI (`npx @openscifig/figlint`) and ESM library for checking scientific graphical abstracts and table-of-contents (TOC) graphics against **verified** publisher guidelines before submission — plus instant copy-ready MCP config for the free [SciDraw AI MCP server](https://scidrawai.com/mcp).
 
 Maintained by **OpenSciFig** (backed by [SciDraw AI](https://scidrawai.com)).
 
@@ -8,25 +8,25 @@ Maintained by **OpenSciFig** (backed by [SciDraw AI](https://scidrawai.com)).
 
 ```bash
 # List verified publisher rules (SPECS_CHECKED = 2026-12-08)
-npx figlint specs
-npx figlint specs --all --json
+npx @openscifig/figlint specs
+npx @openscifig/figlint specs --all --json
 
 # Check an image locally (exit code 0 = no fails, 1 = one or more fails)
-npx figlint check figure.png --journal elsevier
-npx figlint check gagraphic.jpg --journal ieee --json
-npx figlint check toc.tif --journal rsc-advances
+npx @openscifig/figlint check figure.png --journal elsevier
+npx @openscifig/figlint check gagraphic.jpg --journal ieee --json
+npx @openscifig/figlint check toc.tif --journal rsc-advances
 
 # Print copy-ready MCP client config for https://scidrawai.com/api/mcp (no API key)
-npx figlint mcp-config cursor
-npx figlint mcp-config claude-code
-npx figlint mcp-config claude-desktop
-npx figlint mcp-config codex
+npx @openscifig/figlint mcp-config cursor
+npx @openscifig/figlint mcp-config claude-code
+npx @openscifig/figlint mcp-config claude-desktop
+npx @openscifig/figlint mcp-config codex
 ```
 
 Or install globally:
 
 ```bash
-npm install -g figlint
+npm install -g @openscifig/figlint
 ```
 
 ## Verified Publisher Specs (`SPECS_CHECKED = 2026-12-08`)
@@ -46,7 +46,7 @@ Five additional publishers (`cell`, `wiley`, `springer-nature`, `taylor-francis`
 ## Programmatic API
 
 ```js
-import { checkFile, getSpec, parseImageHeader, getMcpClientConfigs } from 'figlint';
+import { checkFile, getSpec, parseImageHeader, getMcpClientConfigs } from '@openscifig/figlint';
 
 const spec = getSpec('elsevier');
 const { meta, checks } = checkFile('./graphical-abstract.png', spec);
