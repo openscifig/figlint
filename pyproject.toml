@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "figlint"
+version = "0.1.0"
+description = "Zero-dependency pre-submission checker for scientific graphical abstracts and TOC graphics against verified publisher guidelines."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "OpenSciFig", email = "hello@scidrawai.com" },
+]
+keywords = [
+  "scientific-figures",
+  "graphical-abstract",
+  "elsevier",
+  "ieee",
+  "acs",
+  "mdpi",
+  "dpi",
+  "publishing",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = []
+
+[project.optional-dependencies]
+color = ["Pillow>=10.0"]
+space = ["gradio>=5.0", "Pillow>=10.0"]
+
+[project.scripts]
+figlint = "figlint.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/openscifig/figlint"
+Repository = "https://github.com/openscifig/figlint"
+"Web Checker" = "https://scidrawai.com/tools/graphical-abstract-maker"
+"MCP Docs" = "https://scidrawai.com/mcp"
+"Hugging Face Space" = "https://huggingface.co/spaces/openscifig/figlint"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/figlint"]

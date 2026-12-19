@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FigLint — Scientific Figure Pre-Submission Checker</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0284c7;
+        --pass-bg: #dcfce7;
+        --pass-fg: #166534;
+        --warn-bg: #fef3c7;
+        --warn-fg: #92400e;
+        --fail-bg: #fee2e2;
+        --fail-fg: #991b1b;
+        --info-bg: #e0f2fe;
+        --info-fg: #075985;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --border: #334155;
+          --accent: #38bdf8;
+          --pass-bg: #14532d;
+          --pass-fg: #bbf7d0;
+          --warn-bg: #78350f;
+          --warn-fg: #fde68a;
+          --fail-bg: #7f1d1d;
+          --fail-fg: #fecaca;
+          --info-bg: #0c4a6e;
+          --info-fg: #bae6fd;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+      h1 { margin: 0 0 0.35rem; font-size: 1.75rem; }
+      .subtitle { color: var(--muted); margin: 0 0 1rem; }
+      .badge {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: var(--pass-bg);
+        color: var(--pass-fg);
+        margin-bottom: 1.25rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 1.25rem;
+      }
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem;
+      }
+      label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+      select {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+      .dropzone {
+        border: 2px dashed var(--border);
+        border-radius: 10px;
+        padding: 2rem 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+      }
+      .dropzone:hover, .dropzone.drag { border-color: var(--accent); }
+      .dropzone input { display: none; }
+      .dropzone p { margin: 0.25rem 0; color: var(--muted); font-size: 0.9rem; }
+      .meta {
+        font-size: 0.875rem;
+        color: var(--muted);
+        margin: 0 0 0.75rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 0.55rem 0.4rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th { color: var(--muted); font-weight: 600; }
+      .pill {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .pass { background: var(--pass-bg); color: var(--pass-fg); }
+      .warn { background: var(--warn-bg); color: var(--warn-fg); }
+      .fail { background: var(--fail-bg); color: var(--fail-fg); }
+      .info { background: var(--info-bg); color: var(--info-fg); }
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.75rem;
+      }
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.75rem;
+        padding: 0.15rem 0.4rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+      .swatch i {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+        margin-top: 0.75rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+      .notes {
+        margin-top: 1rem;
+        padding-left: 1.15rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🔬 FigLint — Scientific Figure Pre-Submission Checker</h1>
+      <p class="subtitle">
+        Check graphical abstracts and TOC graphics against verified publisher
+        guidelines (<span id="checked-date"></span>).
+      </p>
+      <div class="badge">
+        Runs 100% locally in your browser — files are never uploaded
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <label for="journal">Publisher specification</label>
+          <select id="journal"></select>
+
+          <label>Image file (PNG, JPEG, TIFF, GIF, BMP, WebP)</label>
+          <div id="dropzone" class="dropzone" role="button" tabindex="0">
+            <input id="file-input" type="file" accept="image/*" />
+            <strong>Drop image here or click to choose</strong>
+            <p id="file-name">No file selected yet</p>
+          </div>
+
+          <canvas id="gray-canvas" hidden></canvas>
+          <div id="swatches" class="swatches"></div>
+          <ul id="spec-notes" class="notes"></ul>
+        </section>
+
+        <section class="card">
+          <div id="summary" class="meta">
+            Select a publisher and upload a figure to see pass/warn/fail checks.
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 78px">Status</th>
+                <th style="width: 140px">Check</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="results-body">
+              <tr>
+                <td colspan="3" class="meta">Waiting for an image file…</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <footer>
+        Open-source checker by <strong>OpenSciFig</strong>:
+        <a href="https://github.com/openscifig/figlint" target="_blank" rel="noreferrer">GitHub (<code>openscifig/figlint</code>)</a>
+        ·
+        <a href="https://scidrawai.com/tools/graphical-abstract-maker" target="_blank" rel="noreferrer">SciDraw AI Browser Checker</a>
+        ·
+        <a href="https://scidrawai.com/mcp" target="_blank" rel="noreferrer">Free MCP Server</a>
+        ·
+        <a href="https://huggingface.co/datasets/openscifig/scifig-benchmark" target="_blank" rel="noreferrer">Benchmark Dataset</a>
+      </footer>
+    </main>
+
+    <script type="module">
+      import {
+        JOURNAL_SPECS,
+        SPECS_CHECKED,
+        checkAgainstSpec,
+        getSpec,
+        grayscaleCheck,
+        grayscaleClashes,
+        parseImageHeader,
+      } from './figlint.js';
+
+      document.getElementById('checked-date').textContent = `verified ${SPECS_CHECKED}`;
+
+      const select = document.getElementById('journal');
+      for (const spec of JOURNAL_SPECS) {
+        const opt = document.createElement('option');
+        opt.value = spec.id;
+        opt.textContent = `${spec.publisher}${spec.size ? ' — ' + spec.size : ''}`;
+        select.appendChild(opt);
+      }
+
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('file-input');
+      const fileNameEl = document.getElementById('file-name');
+      const summaryEl = document.getElementById('summary');
+      const resultsBody = document.getElementById('results-body');
+      const specNotes = document.getElementById('spec-notes');
+      const grayCanvas = document.getElementById('gray-canvas');
+      const swatchesEl = document.getElementById('swatches');
+
+      let currentFile = null;
+
+      function renderNotes(spec) {
+        specNotes.innerHTML = '';
+        const guideLi = document.createElement('li');
+        guideLi.innerHTML = `Official guide: <a href="${spec.url}" target="_blank" rel="noreferrer">${spec.publisher}</a>`;
+        specNotes.appendChild(guideLi);
+        for (const note of spec.notes || []) {
+          const li = document.createElement('li');
+          li.textContent = note;
+          specNotes.appendChild(li);
+        }
+      }
+
+      function renderResults(meta, checks, spec, fileBytes) {
+        const hasFail = checks.some((c) => c.status === 'fail');
+        const hasWarn = checks.some((c) => c.status === 'warn');
+        const badge = hasFail ? 'FAIL' : hasWarn ? 'WARN' : 'PASS';
+        const kb = Math.round(fileBytes / 1024);
+        const dpi = meta.dpi !== undefined ? `${meta.dpi} dpi` : 'no dpi tag';
+        const dims =
+          meta.width && meta.height ? `${meta.width} × ${meta.height} px` : 'size unknown';
+        summaryEl.innerHTML =
+          `<span class="pill ${hasFail ? 'fail' : hasWarn ? 'warn' : 'pass'}">${badge}</span> ` +
+          `<strong>${spec.publisher}</strong> · ${meta.format.toUpperCase()} · ${dims} · ${dpi} · ${kb} KB`;
+
+        resultsBody.innerHTML = '';
+        for (const c of checks) {
+          const tr = document.createElement('tr');
+          const tdS = document.createElement('td');
+          const pill = document.createElement('span');
+          pill.className = `pill ${c.status}`;
+          pill.textContent = c.status;
+          tdS.appendChild(pill);
+          const tdL = document.createElement('td');
+          tdL.textContent = c.label;
+          const tdD = document.createElement('td');
+          tdD.textContent = c.detail;
+          tr.append(tdS, tdL, tdD);
+          resultsBody.appendChild(tr);
+        }
+      }
+
+      async function analyze() {
+        const spec = getSpec(select.value);
+        renderNotes(spec);
+        if (!currentFile) return;
+
+        fileNameEl.textContent = currentFile.name;
+        const buf = new Uint8Array(await currentFile.arrayBuffer());
+        const meta = parseImageHeader(buf);
+        let checks = checkAgainstSpec(meta, spec, buf.length);
+
+        swatchesEl.innerHTML = '';
+        grayCanvas.hidden = true;
+
+        try {
+          const bmp = await createImageBitmap(currentFile);
+          if (!meta.width || !meta.height) {
+            meta.width = bmp.width;
+            meta.height = bmp.height;
+            checks = checkAgainstSpec(meta, spec, buf.length);
+          }
+          const scale = Math.min(1, 240 / Math.max(bmp.width, bmp.height));
+          const cw = Math.max(1, Math.round(bmp.width * scale));
+          const ch = Math.max(1, Math.round(bmp.height * scale));
+          grayCanvas.width = cw;
+          grayCanvas.height = ch;
+          const ctx = grayCanvas.getContext('2d');
+          ctx.drawImage(bmp, 0, 0, cw, ch);
+          const imgData = ctx.getImageData(0, 0, cw, ch);
+          const gs = grayscaleClashes(imgData.data);
+          checks.push(grayscaleCheck(gs));
+
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const g = Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]);
+            d[i] = g;
+            d[i + 1] = g;
+            d[i + 2] = g;
+          }
+          ctx.putImageData(imgData, 0, 0);
+          grayCanvas.hidden = false;
+
+          for (const hex of gs.colours) {
+            const span = document.createElement('span');
+            span.className = 'swatch';
+            span.innerHTML = `<i style="background:${hex}"></i>${hex}`;
+            swatchesEl.appendChild(span);
+          }
+          bmp.close();
+        } catch {
+          checks.push({
+            id: 'grayscale',
+            status: 'info',
+            label: 'Grayscale',
+            detail:
+              'Browser could not decode this format for grayscale preview (header checks still ran).',
+          });
+        }
+
+        renderResults(meta, checks, spec, buf.length);
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') fileInput.click();
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('drag');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('drag');
+        if (e.dataTransfer.files?.[0]) {
+          currentFile = e.dataTransfer.files[0];
+          analyze();
+        }
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files?.[0]) {
+          currentFile = fileInput.files[0];
+          analyze();
+        }
+      });
+      select.addEventListener('change', analyze);
+
+      renderNotes(getSpec(select.value));
+    </script>
+  </body>
+</html>

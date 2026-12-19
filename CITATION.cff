@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use figlint in your research or publishing workflow, please cite it as below."
+type: software
+title: "figlint: Pre-Submission Checker for Scientific Graphical Abstracts"
+version: 0.1.0
+date-released: 2026-12-19
+license: MIT
+repository-code: "https://github.com/openscifig/figlint"
+url: "https://scidrawai.com/tools/graphical-abstract-maker"
+authors:
+  - name: "OpenSciFig"
+    website: "https://scidrawai.com"
+keywords:
+  - scientific-figures
+  - graphical-abstract
+  - publishing
+  - dpi
+  - accessibility
