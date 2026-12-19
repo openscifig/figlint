@@ -1,0 +1,51 @@
+{
+  "name": "figlint",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI and library to check scientific graphical abstracts and TOC graphics against verified publisher guidelines, plus copy-ready MCP config for SciDraw AI.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./lib/figlint.js",
+  "exports": {
+    ".": "./lib/figlint.js"
+  },
+  "bin": {
+    "figlint": "./bin/figlint.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/figlint.test.mjs"
+  },
+  "author": "OpenSciFig <hello@scidrawai.com> (https://github.com/openscifig)",
+  "homepage": "https://scidrawai.com/tools/graphical-abstract-maker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openscifig/figlint.git",
+    "directory": "npm"
+  },
+  "bugs": {
+    "url": "https://github.com/openscifig/figlint/issues"
+  },
+  "keywords": [
+    "scientific-figures",
+    "graphical-abstract",
+    "toc-graphic",
+    "elsevier",
+    "ieee",
+    "acs",
+    "mdpi",
+    "rsc",
+    "prisma",
+    "consort",
+    "mcp",
+    "cli",
+    "linter"
+  ]
+}

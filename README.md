@@ -1,6 +1,6 @@
 # figlint
 
-Zero-dependency Python CLI and library for checking scientific graphical abstracts and table-of-contents (TOC) graphics against **verified** publisher guidelines before submission.
+Zero-dependency Python and Node.js (`npx figlint`) CLIs and libraries for checking scientific graphical abstracts and table-of-contents (TOC) graphics against **verified** publisher guidelines before submission.
 
 Maintained by **OpenSciFig** (backed by [SciDraw AI](https://scidrawai.com)).
 
@@ -17,6 +17,17 @@ Every numeric requirement was verified directly on the publisher's own author gu
 Five additional publishers (`cell`, `wiley`, `springer-nature`, `taylor-francis`, `frontiers`) include official guide links only (`verified=False`) with no invented numbers.
 
 ## Install
+
+### Node.js (`npm/` — zero dependencies)
+
+```bash
+# Run without installing
+npx figlint specs
+npx figlint check figure.png --journal elsevier
+npx figlint mcp-config cursor
+```
+
+### Python
 
 ```bash
 pip install figlint
@@ -41,6 +52,8 @@ figlint check gagraphic.jpg --journal ieee --json
 - Browser-based checker (nothing uploaded): https://scidrawai.com/tools/graphical-abstract-maker
 - Free MCP server (`lookup_graphical_abstract_spec`, no API key): https://scidrawai.com/mcp
 - Hugging Face Space: https://huggingface.co/spaces/openscifig/figlint
+- OpenSciFig Benchmark technical report (Preprint DOI): https://doi.org/10.5281/zenodo.25406516
+- OpenSciFig Benchmark dataset (DOI): https://doi.org/10.5281/zenodo.25404782
 
 ## License
 
