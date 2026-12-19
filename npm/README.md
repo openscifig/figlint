@@ -59,6 +59,7 @@ console.log(getMcpClientConfigs().cursor.config);
 
 - Browser checker (zero upload): https://scidrawai.com/tools/graphical-abstract-maker
 - Free Streamable HTTP MCP & OpenAPI: https://scidrawai.com/mcp
+- Glama connector listing: https://glama.ai/mcp/connectors/com.scidrawai/scientific-figures
 - Python CLI (PyPI): https://pypi.org/project/figlint/
 - Hugging Face Static Space: https://huggingface.co/spaces/openscifig/figlint
 - Source repository: https://github.com/openscifig/figlint

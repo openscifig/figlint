@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
@@ -21,6 +21,9 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI = join(__dirname, '..', 'bin', 'figlint.js');
+const PKG_VERSION = JSON.parse(
+  readFileSync(join(__dirname, '..', 'package.json'), 'utf8')
+).version;
 
 function makePng(w, h, dpi = 300) {
   const buf = Buffer.alloc(8 + 25 + 21 + 12);
@@ -323,7 +326,7 @@ describe('CLI integration', () => {
   });
 
   it('supports --version and --help', () => {
-    assert.equal(runCli(['--version']).stdout.trim(), '0.1.0');
+    assert.equal(runCli(['--version']).stdout.trim(), PKG_VERSION);
     assert.match(runCli(['--help']).stdout, /mcp-config/);
   });
 });
