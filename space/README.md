@@ -2,7 +2,7 @@
 title: FigLint — Scientific Figure Pre-Submission Checker
 emoji: 🔬
 colorFrom: blue
-colorTo: teal
+colorTo: green
 sdk: static
 app_file: index.html
 pinned: false
